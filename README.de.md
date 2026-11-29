@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · **Deutsch** · [Magyar](README.hu.md)
 
-**Version:** 2.3.3 · **Zuletzt aktualisiert:** 2026-11-22
+**Version:** 2.4.0 · **Zuletzt aktualisiert:** 2026-11-29
 
 Oberflächensprachen: **Română, English, Français, Italiano, Español, Português (PT), Deutsch, Magyar**
 
@@ -14,7 +14,7 @@ Werkzeugsatz zum Ansehen öffentlicher Profile auf X (ehemals Twitter) ohne Kont
 
 ## Was es ist
 
-Du gibst einen Profilnamen oder einen Link ein; die Anwendung erzeugt vier Zugangs-„Kanäle“, alle ohne Konto und ohne Garantien: direkter Link, Archiv der Wayback Machine, Suchindex (Google/Bing) und Verweis auf Nitter-Instanzen. Es ist kein Scraper: Es liest keine Inhalte von X (der Browser verhindert das durch CORS), sondern baut nur Links und prüft die Verfügbarkeit eines Snapshots bei archive.org.
+Du gibst einen Profilnamen oder einen Link ein; die Anwendung erzeugt drei Zugangs-„Kanäle“, alle ohne Konto und ohne Garantien: direkter Link, Archiv der Wayback Machine und Suchindex (Google/Bing). Es ist kein Scraper: Es liest keine Inhalte von X (der Browser verhindert das durch CORS), sondern baut nur Links und prüft die Verfügbarkeit eines Snapshots bei archive.org.
 
 ## Funktionen
 
@@ -26,7 +26,6 @@ Du gibst einen Profilnamen oder einen Link ein; die Anwendung erzeugt vier Zugan
 - Kanal 1 — direkte Links zu x.com und twitter.com.
 - Kanal 2 — fragt die API `archive.org/wayback/available` ab (x.com, dann twitter.com) und zeigt, falls ein Snapshot gefunden wird, diesen in einem isolierten Frame (Sandbox) an und bietet einen Link zur Wayback Machine; andernfalls bietet sie „Neuen Snapshot anfordern“. Die Abfrage hat ein Zeitlimit von 8 Sekunden, und ein neuer Scan bricht den vorherigen ab.
 - Kanal 3 — Google- und Bing-Suchen nach `site:x.com OR site:twitter.com "name"` (öffnen sich nur beim Klick).
-- Kanal 4 — Link zur Liste der Nitter-Instanzen (GitHub) und das Adressmuster.
 
 ## Anleitung
 
@@ -40,15 +39,15 @@ Du gibst einen Profilnamen oder einen Link ein; die Anwendung erzeugt vier Zugan
 - Lokaler Speicher: Es werden weder `localStorage`, `sessionStorage`, IndexedDB noch Cookies verwendet.
 - Keine Telemetrie, keine Konten, keine externen Skripte oder Schriftarten. Die CSP der Seite erlaubt Verbindungen nur zu archive.org.
 - Beim „Scannen“ wird **der Profilname an archive.org gesendet**: bis zu 2 Abfragen (eine für x.com, eine für twitter.com, die zweite nur, wenn die erste nichts findet). Existiert ein Snapshot, lädt der Frame eine Seite von web.archive.org (ein weiterer Kontakt mit archive.org; deine IP-Adresse ist für sie sichtbar). Es wird kein Referrer gesendet.
-- Die Links zu x.com, twitter.com, google.com, bing.com, github.com (Nitter) und web.archive.org (Speichern) öffnen sich nur, wenn du sie anklickst.
+- Die Links zu x.com, twitter.com, google.com, bing.com und web.archive.org (Speichern) öffnen sich nur, wenn du sie anklickst.
 - Es werden keine Browserberechtigungen angefordert.
 
 ## Grenzen und Warnhinweise
 
-- Kein Weg ist garantiert: X kann jederzeit eine Anmeldung verlangen, Archive können fehlen oder veraltet sein, Nitter-Instanzen sind instabil.
-- Die Aussagen in der Oberfläche über den Zustand von X/Nitter im Jahr 2026 (zum Beispiel „X hat fast jeden anderen Weg geschlossen“) sind Beobachtungen des Autors. Der Zustand von Nitter/XCancel wurde am 11.10.2026 geprüft (siehe Verlauf); er kann sich jederzeit ändern.
+- Kein Weg ist garantiert: X kann jederzeit eine Anmeldung verlangen, Archive können fehlen oder veraltet sein.
+- Die Aussagen in der Oberfläche über den Zustand von X im Jahr 2026 (zum Beispiel „X hat fast jeden anderen Weg geschlossen“) sind Beobachtungen des Autors.
 - Das Archiv kann Inhalte Dritter enthalten; der Frame ist isoliert, behandle ihn aber wie jede externe Seite.
-- Die Anwendung ist weder mit X Corp., Internet Archive, Google, Microsoft noch dem Nitter-Projekt verbunden.
+- Die Anwendung ist weder mit X Corp., Internet Archive, Google noch Microsoft verbunden.
 
 ## Lokale Ausführung / offline
 
@@ -79,7 +78,7 @@ Lade `index.html` herunter und öffne sie in einem Browser. Die Link-Erzeugung f
 - 1.0.0 — 2026-10-12: Version und Datum der letzten Aktualisierung werden in der Anwendung angezeigt
 
 ### 11. Oktober 2026 (dritter Eintrag)
-- Horizontalen Überlauf bei 360 px behoben (reproduziert mit einem langen Beitrags-Link: scrollWidth 483 → 360); Links und das Nitter-Muster werden jetzt auf mehrere Zeilen umbrochen.
+- Horizontalen Überlauf bei 360 px behoben (reproduziert mit einem langen Beitrags-Link: scrollWidth 483 → 360); Links werden jetzt auf mehrere Zeilen umbrochen.
 - Beitragsdatum aus der ID berechnet, in allen 7 Sprachen.
 
 ### 11. Oktober 2026 (zweiter Eintrag)
@@ -89,10 +88,8 @@ Lade `index.html` herunter und öffne sie in einem Browser. Die Link-Erzeugung f
 - Screenshot aktualisiert (die Hilfszeile).
 
 ### 11. Oktober 2026
-- Die Karte „Nitter-Spiegel“ (in allen 7 Sprachen) zeigt jetzt die Lage vom 11.10.2026: Unterlassungsaufforderung von X im August 2026, vom Nitter-Projekt angekündigte Wiederaufnahme, XCancel wieder online, das offizielle nitter.net weiterhin nicht funktionsfähig.
 - Axe: 0 Verstöße, kein horizontaler Überlauf bei 360 px.
 
-Am 11.10.2026 geprüfte Quellen: privacyguides.org (7. Sept. 2026, „Alternate X.com frontend Nitter announces it will continue despite the cease and desist“), cybernews.com, alternativeto.net (Sept. 2026).
 
 ## Lizenz
 
@@ -104,4 +101,11 @@ Alexio — Alexandru-Ionuț Chiuță, Kontakt: alexio@trom.tf
 
 ## Zusammenfassung
 
-X ohne Konto ist ein Werkzeugsatz in einer einzigen Datei und in 8 Sprachen, um öffentliche X-(Twitter-)Profile ohne Anmeldung anzusehen: direkte Links, eine Abfrage der Wayback Machine, Suchmaschinenabfragen und ein Verweis auf Nitter-Spiegel. Beitrags-Links (…/status/123) werden ebenfalls unterstützt. Es ist kein Scraper. Es verwendet keinen Browserspeicher und keine Skripte von Drittanbietern. Beim „Scannen“ wird der Profilname an archive.org gesendet (bis zu zwei Abfragen), und ein gefundener Snapshot wird in einem isolierten Frame von web.archive.org angezeigt. Lizenz: MIT (siehe LICENSE).
+X ohne Konto ist ein Werkzeugsatz in einer einzigen Datei und in 8 Sprachen, um öffentliche X-(Twitter-)Profile ohne Anmeldung anzusehen: direkte Links, eine Abfrage der Wayback Machine, Suchmaschinenabfragen. Beitrags-Links (…/status/123) werden ebenfalls unterstützt. Es ist kein Scraper. Es verwendet keinen Browserspeicher und keine Skripte von Drittanbietern. Beim „Scannen“ wird der Profilname an archive.org gesendet (bis zu zwei Abfragen), und ein gefundener Snapshot wird in einem isolierten Frame von web.archive.org angezeigt. Lizenz: MIT (siehe LICENSE).
+
+## Plattform-Zusammenfassung, Fragilität und lokales Archiv (2.4.0)
+
+- **Entfernt:** der Nitter-Kanal (Dienst im September 2026 eingestellt, ROADMAP 1.9). Die App zeigt drei Kanäle.
+- **Sichtbare Zusammenfassung „Was die Plattform sieht / was lokal bleibt“** über den Kanälen.
+- **Markierung „fragil“ mit Prüfdatum:** 2026-11-29; geprüft wurde nur die Wayback-Verfügbarkeits-API (antwortete mit einem Schnappschuss). Direktzugriff auf x.com und Suchindex werden von der App nicht geprüft; dafür wird kein Datum behauptet.
+- **Lokales Archiv:** das Beweisblatt (UTC-Datum und SHA-256-Fingerabdrücke) lässt sich auch als `.fff.json`-Umschlag herunterladen (Transportform „compat“, `text/plain`). Keine neuen Netzwerkanfragen. Die neuen Texte sind KI-gestützte Übersetzungen.

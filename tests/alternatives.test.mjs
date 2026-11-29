@@ -1,4 +1,4 @@
-// Teste v2.1.0: alternativă archive.today (doar link, nicio cerere automată) și avertismentul despre lista Nitter.
+// Teste v2.1.0: alternativă archive.today (doar link, nicio cerere automată) (canalul Nitter a fost scos în 2.4.0: verificăm că nu mai există).
 import {createRequire} from 'node:module';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -23,7 +23,7 @@ p.on('console', (m) => { if (/Content Security Policy|Refused to/i.test(m.text()
 await p.goto(FILE); await p.waitForTimeout(600);
 const scan = async (v) => { await p.fill('#handleInput', v); await p.click('#txtScanBtn'); await p.waitForTimeout(1200); };
 const links = () => p.evaluate(() => [...document.querySelectorAll('#archiveActions a')].map((a) => a.href));
-t('avertisment Nitter vizibil din start (ro)', /nu este întreținută/.test(await p.textContent('#nitterNote')) && /nu afirmăm/.test(await p.textContent('#nitterNote')));
+t('canalul Nitter nu mai există în DOM', (await p.locator('#nitterNote, #txtNitterH2').count()) === 0 && !/nitter/i.test(await p.evaluate(() => document.body.innerText)));
 for (const m of ['ok', 'empty', 'fail']) {
   mode = m; await scan('jack');
   const l = await links();
@@ -34,7 +34,7 @@ t('postare: link archive.today cu /status/', (await links()).includes('https://a
 t('niciodată o cerere automată către archive.ph/archive.today', ![...hosts].some((h) => /archive\.(ph|today|is|md|vn|fo|li)$/.test(h)), [...hosts]);
 await p.click('.langbtn[data-lang=en]');
 await p.waitForTimeout(300);
-t('textele se traduc (en)', /not maintained or verified/.test(await p.textContent('#nitterNote')) && (await p.textContent('#archiveActions')).includes('archive.today'));
+t('textele se traduc (en)', /Archive\.today|archive\.today/.test(await p.textContent('#archiveActions')) && !/nitter/i.test(await p.evaluate(() => document.body.innerText)));
 t('fără pageerror/CSP', errs.length === 0, errs);
 await b.close();
 console.log('\n' + ok + ' ok, ' + bad + ' eșuate');

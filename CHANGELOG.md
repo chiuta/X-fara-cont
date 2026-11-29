@@ -2,6 +2,12 @@
 
 Format SemVer (MAJOR.MINOR.PATCH).
 
+## 2.4.0 — 2026-11-29
+
+- Eliminat: canalul Nitter (serviciul oprit în septembrie 2026, ROADMAP 1.9) din interfață (8 limbi), din fișa de probă, din meta-descrieri și din README-uri; aplicația are acum trei canale (acces direct, Wayback, index de căutare).
+- Nou: rezumat vizibil „Ce vede platforma / ce rămâne local” (8 limbi) cu marcajul „fragil” și data ultimei verificări (2026-11-29, doar API-ul de disponibilitate Wayback; accesul direct la x.com și indexul de căutare nu sunt verificate de aplicație).
+- Nou: fișa de probă (dată UTC + amprente SHA-256) se descarcă și ca plic `.fff.json` (forma „compat”, `text/plain`). Fără cereri noi de rețea. Textele noi în fr/it/es/pt/de/hu sunt traduceri asistate de AI.
+
 ## 2.3.3 — 2026-11-20
 
 - fff-kit 1.8.1: când `localStorage`/`sessionStorage` aruncă sau lipsesc (cookie-uri și date de site blocate, WebView fără stocare, `<iframe sandbox>`), kitul pune în loc o stocare în memorie, iar pagina pornește în loc să se oprească; datele nu se păstrează după închiderea paginii

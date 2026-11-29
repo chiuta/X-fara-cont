@@ -2,9 +2,9 @@
   "schema": 1,
   "slug": "x-fara-cont",
   "name": "X fără cont — post de ascultare",
-  "version": "2.3.3",
-  "updated": "2026-11-22",
-  "description": "Set de unelte pentru vizualizarea profilurilor publice X (ex-Twitter) fără cont: link direct, arhivă Wayback, index de căutare, oglinzi Nitter. 8 limbi, un singur fișier HTML, fără telemetrie.",
+  "version": "2.4.0",
+  "updated": "2026-11-29",
+  "description": "Set de unelte pentru vizualizarea profilurilor publice X (ex-Twitter) fără cont: link direct, arhivă Wayback, index de căutare. 8 limbi, un singur fișier HTML, fără telemetrie.",
   "egress": [
     {
       "host": "*.archive.org",
@@ -37,8 +37,8 @@
   "storageKeys": [
     "x-fara-cont.history"
   ],
-  "sizeBytes": 636708,
-  "sha256": "e8d12d55aea9da789106033d7b5f4c7e63eb52244dae4b8bfb69bd657dee30b2",
+  "sizeBytes": 637856,
+  "sha256": "c2b8f089f22b5822dc68d733d9950e76dc141d337c4327f6ac292e396fa09849",
   "csp": {
     "present": true,
     "directives": {

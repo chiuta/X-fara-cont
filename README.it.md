@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · **Italiano** · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
 
-**Versione:** 2.3.3 · **Ultimo aggiornamento:** 2026-11-22
+**Versione:** 2.4.0 · **Ultimo aggiornamento:** 2026-11-29
 
 Lingue dell'interfaccia: **Română, English, Français, Italiano, Español, Português (PT), Deutsch, Magyar**
 
@@ -14,7 +14,7 @@ Set di strumenti per visualizzare i profili pubblici di X (ex Twitter) senza acc
 
 ## Che cos'è
 
-Inserisci il nome di un profilo o un link; l'applicazione genera quattro «canali» di accesso, tutti senza account e senza garanzie: link diretto, archivio Wayback Machine, indice di ricerca (Google/Bing) e rimando a istanze Nitter. Non è uno scraper: non legge i contenuti di X (il browser lo impedisce tramite CORS), ma si limita a costruire link e a verificare la disponibilità di uno snapshot su archive.org.
+Inserisci il nome di un profilo o un link; l'applicazione genera tre «canali» di accesso, tutti senza account e senza garanzie: link diretto, archivio Wayback Machine e indice di ricerca (Google/Bing). Non è uno scraper: non legge i contenuti di X (il browser lo impedisce tramite CORS), ma si limita a costruire link e a verificare la disponibilità di uno snapshot su archive.org.
 
 ## Funzioni
 
@@ -26,7 +26,6 @@ Inserisci il nome di un profilo o un link; l'applicazione genera quattro «canal
 - Canale 1 — link diretti a x.com e twitter.com.
 - Canale 2 — interroga l'API `archive.org/wayback/available` (x.com, poi twitter.com) e, se trova uno snapshot, lo mostra in un frame isolato (sandbox) e offre un link alla Wayback Machine; altrimenti offre «Richiedi un nuovo snapshot». La richiesta ha un timeout di 8 secondi e una nuova scansione annulla la precedente.
 - Canale 3 — ricerche Google e Bing per `site:x.com OR site:twitter.com "nome"` (si aprono solo al clic).
-- Canale 4 — link all'elenco delle istanze Nitter (GitHub) e modello di indirizzo.
 
 ## Guida all'uso
 
@@ -40,15 +39,15 @@ Inserisci il nome di un profilo o un link; l'applicazione genera quattro «canal
 - Archiviazione locale: non usa `localStorage`, `sessionStorage`, IndexedDB né cookie.
 - Nessuna telemetria, nessun account, nessuno script o font esterno. La CSP della pagina consente connessioni solo verso archive.org.
 - Con «Scansiona», **il nome del profilo viene inviato ad archive.org**: fino a 2 richieste (una per x.com, una per twitter.com, la seconda solo se la prima non trova nulla). Se esiste uno snapshot, il frame carica una pagina da web.archive.org (un ulteriore contatto con archive.org; il tuo indirizzo IP è visibile per loro). Non viene inviato alcun referrer.
-- I link a x.com, twitter.com, google.com, bing.com, github.com (Nitter) e web.archive.org (salvataggio) si aprono solo se li premi.
+- I link a x.com, twitter.com, google.com, bing.com e web.archive.org (salvataggio) si aprono solo se li premi.
 - Non richiede permessi al browser.
 
 ## Limiti e avvertenze
 
-- Nessun percorso è garantito: X può richiedere l'autenticazione in qualsiasi momento, gli archivi possono mancare o essere vecchi, le istanze Nitter sono instabili.
-- Le affermazioni dell'interfaccia sullo stato di X/Nitter nel 2026 (per esempio «X ha chiuso quasi ogni altra via») sono osservazioni dell'autore. Lo stato di Nitter/XCancel è stato verificato l'11.10.2026 (vedi Cronologia); può cambiare in qualsiasi momento.
+- Nessun percorso è garantito: X può richiedere l'autenticazione in qualsiasi momento, gli archivi possono mancare o essere vecchi.
+- Le affermazioni dell'interfaccia sullo stato di X nel 2026 (per esempio «X ha chiuso quasi ogni altra via») sono osservazioni dell'autore.
 - L'archivio può contenere contenuti di terzi; il frame è isolato, ma trattalo come qualsiasi pagina esterna.
-- L'applicazione non è affiliata a X Corp., Internet Archive, Google, Microsoft o al progetto Nitter.
+- L'applicazione non è affiliata a X Corp., Internet Archive, Google o Microsoft.
 
 ## Esecuzione locale / offline
 
@@ -79,7 +78,7 @@ Scarica `index.html` e aprilo in un browser. La generazione dei link funziona se
 - 1.0.0 — 2026-10-12: la versione e la data dell'ultimo aggiornamento sono mostrate nell'applicazione
 
 ### 11 ottobre 2026 (terza voce)
-- Corretto l'overflow orizzontale a 360 px (riprodotto con un lungo link a un post: scrollWidth 483 → 360); i link e il modello Nitter ora vanno a capo su più righe.
+- Corretto l'overflow orizzontale a 360 px (riprodotto con un lungo link a un post: scrollWidth 483 → 360); i link ora vanno a capo su più righe.
 - Data del post calcolata dall'ID, nelle 7 lingue.
 
 ### 11 ottobre 2026 (seconda voce)
@@ -89,10 +88,8 @@ Scarica `index.html` e aprilo in un browser. La generazione dei link funziona se
 - Schermata aggiornata (la riga di aiuto).
 
 ### 11 ottobre 2026
-- La scheda «Mirror Nitter» (in tutte le 7 lingue) mostra ora la situazione all'11.10.2026: diffida da parte di X nell'agosto 2026, ripresa annunciata dal progetto Nitter, XCancel di nuovo online, nitter.net ufficiale ancora non funzionante.
 - Axe: 0 violazioni, nessun overflow orizzontale a 360 px.
 
-Fonti verificate l'11.10.2026: privacyguides.org (7 sett. 2026, «Alternate X.com frontend Nitter announces it will continue despite the cease and desist»), cybernews.com, alternativeto.net (sett. 2026).
 
 ## Licenza
 
@@ -104,4 +101,11 @@ Alexio — Alexandru-Ionuț Chiuță, contatto: alexio@trom.tf
 
 ## Riepilogo
 
-X senza account è un set di strumenti in un unico file e in 8 lingue per guardare i profili pubblici di X (Twitter) senza accedere: link diretti, una ricerca nella Wayback Machine, query sui motori di ricerca e un rimando ai mirror Nitter. Sono supportati anche i link ai post (…/status/123). Non è uno scraper. Non usa archiviazione del browser né script di terze parti. Con «Scansiona», il nome del profilo viene inviato ad archive.org (fino a due ricerche) e uno snapshot trovato viene mostrato in un frame isolato da web.archive.org. Licenza: MIT (vedi LICENSE).
+X senza account è un set di strumenti in un unico file e in 8 lingue per guardare i profili pubblici di X (Twitter) senza accedere: link diretti, una ricerca nella Wayback Machine, query sui motori di ricerca. Sono supportati anche i link ai post (…/status/123). Non è uno scraper. Non usa archiviazione del browser né script di terze parti. Con «Scansiona», il nome del profilo viene inviato ad archive.org (fino a due ricerche) e uno snapshot trovato viene mostrato in un frame isolato da web.archive.org. Licenza: MIT (vedi LICENSE).
+
+## Riepilogo per piattaforma, fragilità e archivio locale (2.4.0)
+
+- **Rimosso:** il canale Nitter (servizio fermo da settembre 2026, ROADMAP 1.9). L'app mostra tre canali.
+- **Riepilogo visibile «Cosa vede la piattaforma / cosa resta in locale»** sopra i canali.
+- **Indicatore «fragile» con data di verifica:** 2026-11-29; è stata verificata solo l'API di disponibilità di Wayback (ha risposto con uno snapshot). L'accesso diretto a x.com e l'indice di ricerca non sono verificati dall'app; per essi non si afferma alcuna data.
+- **Archivio locale:** la scheda di prova (data UTC e impronte SHA-256) si può scaricare anche come busta `.fff.json` (forma di trasporto «compat», `text/plain`). Nessuna nuova richiesta di rete. I nuovi testi sono traduzioni assistite da IA.

@@ -56,7 +56,7 @@ const sheetText = (p) => p.textContent('#sheetText');
   t('ultima linie = amprenta fișei și corespunde textului', !!mk && mk[1] === sha(body) && txt.endsWith(mk[0]));
   t('data UTC ISO în fișă', /Generată \(UTC\): \d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ/.test(txt));
   t('instantaneu Wayback inclus și normalizat la https', txt.includes('Instantaneu: https://web.archive.org/web/20250101000000/https://x.com/jack') && txt.includes('Data instantaneului: 01 ian 2025'));
-  t('căi: Wayback, archive.today, Google, Bing, DuckDuckGo, Nitter', ['web.archive.org/web/*/https://x.com/jack', 'archive.ph/newest/https://x.com/jack', 'google.com/search?q=', 'bing.com/search?q=', 'duckduckgo.com/?q=', 'nitter/wiki/Instances'].every((x) => txt.includes(x)));
+  t('căi: Wayback, archive.today, Google, Bing, DuckDuckGo (fără Nitter)', ['web.archive.org/web/*/https://x.com/jack', 'archive.ph/newest/https://x.com/jack', 'google.com/search?q=', 'bing.com/search?q=', 'duckduckgo.com/?q='].every((x) => txt.includes(x)) && !/nitter/i.test(txt));
 
   console.log('Fișă pentru postare (normalizare twitter.com)');
   await scan(p, 'https://mobile.twitter.com/jack/status/1700000000000000000?s=20');

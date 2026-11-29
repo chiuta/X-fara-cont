@@ -2,7 +2,7 @@
 
 [English](README.md) · **Română** · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
 
-**Versiune:** 2.3.3 · **Ultima actualizare:** 2026-11-22
+**Versiune:** 2.4.0 · **Ultima actualizare:** 2026-11-29
 
 **Stare:** experimental (depinde de servicii terțe care se schimbă des). **Offline:** nu — verificarea Wayback cheamă archive.org când apeși „Scanează”; linkurile directe, de căutare și de oglinzi se generează doar local și le deschizi tu.
 
@@ -16,7 +16,7 @@ Set de unelte pentru vizualizarea profilurilor publice de pe X (ex-Twitter) făr
 
 ## Ce este
 
-Introduci un nume de profil sau un link; aplicația generează patru „canale” de acces, toate fără cont și fără garanții: link direct, arhivă Wayback Machine, index de căutare (Google/Bing) și trimitere către instanțe Nitter. Nu este un scraper: nu citește conținutul X (browserul blochează asta prin CORS), ci doar construiește linkuri și verifică disponibilitatea unui instantaneu la archive.org.
+Introduci un nume de profil sau un link; aplicația generează trei „canale” de acces, toate fără cont și fără garanții: link direct, arhivă Wayback Machine și index de căutare (Google/Bing). Nu este un scraper: nu citește conținutul X (browserul blochează asta prin CORS), ci doar construiește linkuri și verifică disponibilitatea unui instantaneu la archive.org.
 
 ## Funcții
 
@@ -28,8 +28,7 @@ Introduci un nume de profil sau un link; aplicația generează patru „canale�
 - Canal 1 — linkuri directe către x.com și twitter.com.
 - Canal 2 — interoghează API-ul `archive.org/wayback/available` (x.com, apoi twitter.com) și, dacă găsește un instantaneu, îl afișează într-un cadru izolat (sandbox) și oferă link către Wayback Machine; altfel oferă „Cere un instantaneu nou”. Interogarea are timeout de 8 secunde, iar o nouă scanare o anulează pe cea anterioară.
 - Canal 3 — căutări Google și Bing pentru `site:x.com OR site:twitter.com "nume"` (se deschid doar la click).
-- Canal 4 — link către lista de instanțe Nitter (GitHub) și tiparul de adresă.
-- **Fișă de probă (2.0.0):** după scanare, un raport text cu data (UTC), linkul canonic x.com (normalizat din twitter.com/mobile), amprenta lui SHA-256, rezultatul Wayback și toate căile (arhive, căutare, Nitter). Ultima linie (`#SHA256-REPORT …`) este amprenta întregii fișe; „Verifică o fișă existentă” o recalculează. Copiere, descărcare .txt și istoric local (max. 20, doar la „Salvează”). Amprenta nu este probă juridică și nu atestă autenticitatea conținutului.
+- **Fișă de probă (2.0.0):** după scanare, un raport text cu data (UTC), linkul canonic x.com (normalizat din twitter.com/mobile), amprenta lui SHA-256, rezultatul Wayback și toate căile (arhive, căutare). Ultima linie (`#SHA256-REPORT …`) este amprenta întregii fișe; „Verifică o fișă existentă” o recalculează. Copiere, descărcare .txt și istoric local (max. 20, doar la „Salvează”). Amprenta nu este probă juridică și nu atestă autenticitatea conținutului.
 
 ## Manual de utilizare
 
@@ -40,7 +39,6 @@ Introduci un nume de profil sau un link; aplicația generează patru „canale�
 
 ## Fiabilitatea alternativelor (2.1.0)
 
-- **Nitter:** aplicația **nu ține o listă de instanțe** și nu le testează; trimite doar la wiki-ul comunității și spune că majoritatea instanțelor au picat. 2.1.0 adaugă un avertisment vizibil că **nu** afirmăm care instanțe funcționează și că orice instanță primește contul căutat și adresa ta IP. Consideră canalul Nitter nefiabil.
 - **archive.today:** lângă rezultatul Wayback există acum linkul „Deschide în archive.today (alternativă)” către `https://archive.ph/newest/<link x.com>`. Este doar un **link pe care îl deschizi tu**: aplicația nu face nicio cerere automată către archive.today (fără verificare CAPTCHA/disponibilitate) și nu știe dacă există o captură. Tiparul `/newest/` și disponibilitatea serviciului sunt **de verificat** de tine; serviciul aparține unor terți, are termeni proprii și poate cere CAPTCHA.
 
 ## Confidențialitate și rețea
@@ -48,15 +46,15 @@ Introduci un nume de profil sau un link; aplicația generează patru „canale�
 - Stocare locală: nu folosește `localStorage`, `sessionStorage`, IndexedDB sau cookie-uri.
 - Fără telemetrie, fără conturi, fără scripturi sau fonturi externe. Politica CSP din pagină permite conexiuni doar către archive.org.
 - La „Scanează”, **numele profilului este trimis către archive.org**: până la 2 interogări (una pentru x.com, una pentru twitter.com, a doua doar dacă prima nu găsește nimic). Dacă există instantaneu, cadrul încarcă o pagină de pe web.archive.org (încă un contact cu archive.org; adresa ta IP este vizibilă pentru ei). Nu se trimite referrer.
-- Linkurile către x.com, twitter.com, google.com, bing.com, github.com (Nitter) și web.archive.org (salvare) se deschid doar dacă le apeși.
+- Linkurile către x.com, twitter.com, google.com, bing.com și web.archive.org (salvare) se deschid doar dacă le apeși.
 - Nu cere permisiuni de browser.
 
 ## Limite și avertismente
 
-- Nicio cale nu e garantată: X poate cere autentificare oricând, arhivele pot lipsi sau pot fi vechi, instanțele Nitter sunt instabile.
-- Afirmațiile din interfață despre starea X/Nitter în 2026 (de exemplu „X a închis aproape orice altă cale”) sunt observații ale autorului. Starea Nitter/XCancel a fost verificată la 11.10.2026 (vezi Istoric); ea se poate schimba oricând.
+- Nicio cale nu e garantată: X poate cere autentificare oricând, arhivele pot lipsi sau pot fi vechi.
+- Afirmațiile din interfață despre starea X în 2026 (de exemplu „X a închis aproape orice altă cale”) sunt observații ale autorului.
 - Arhiva poate conține conținut al unor terți; cadrul este izolat, dar tratează-l ca pe orice pagină externă.
-- Aplicația nu este afiliată cu X Corp., Internet Archive, Google, Microsoft sau proiectul Nitter.
+- Aplicația nu este afiliată cu X Corp., Internet Archive, Google sau Microsoft.
 
 ## Rulare locală / offline
 
@@ -65,7 +63,7 @@ Descarcă `index.html` și deschide-l în browser. Generarea linkurilor funcțio
 ## Istoric / Changelog
 
 ### 2.1.0 — 2026-10-27
-- Link alternativ archive.today, avertisment explicit despre instanțele Nitter, linii Stare/Offline, `CHANGELOG.md`. Anterior: v2.0.0.
+- Link alternativ archive.today, linii Stare/Offline, `CHANGELOG.md`. Anterior: v2.0.0.
 
 ### 1.2.6 — 2026-10-23
 - Mesajul „nume de profil invalid” se retraduce acum la schimbarea limbii; trimiterea unui câmp gol nu mai marchează câmpul ca invalid fără niciun mesaj.
@@ -90,7 +88,7 @@ Descarcă `index.html` și deschide-l în browser. Generarea linkurilor funcțio
 - 1.0.0 — 2026-10-12: versiunea și data ultimei actualizări sunt afișate în aplicație
 
 ### 11 octombrie 2026 (a treia intrare)
-- Corectată depășirea orizontală la 360 px (reprodusă cu un link de postare lung: scrollWidth 483 → 360); linkurile și tiparul Nitter se rup acum pe mai multe rânduri.
+- Corectată depășirea orizontală la 360 px (reprodusă cu un link de postare lung: scrollWidth 483 → 360); linkurile se rup acum pe mai multe rânduri.
 - Data postării calculată din ID, în cele 7 limbi.
 
 ### 11 octombrie 2026 (a doua intrare)
@@ -100,10 +98,8 @@ Descarcă `index.html` și deschide-l în browser. Generarea linkurilor funcțio
 - Captura de ecran actualizată (rândul de ajutor).
 
 ### 11 octombrie 2026
-- Cardul „Oglinzi Nitter” (în toate cele 7 limbi) arată acum situația la 11.10.2026: notificare de încetare de la X în august 2026, reluarea anunțată de proiectul Nitter, XCancel revenit online, nitter.net oficial încă nefuncțional.
 - Axe: 0 violări, fără depășire orizontală la 360 px.
 
-Surse verificate la 11.10.2026: privacyguides.org (7 sept. 2026, „Alternate X.com frontend Nitter announces it will continue despite the cease and desist”), cybernews.com, alternativeto.net (sept. 2026).
 
 ## Licență
 
@@ -115,8 +111,15 @@ Alexio — Alexandru-Ionuț Chiuță, contact: alexio@trom.tf
 
 ## Rezumat
 
-X fără cont este un set de instrumente într-un singur fișier, în 8 limbi, pentru a vedea profiluri publice X (Twitter) fără autentificare: linkuri directe, căutare în Wayback Machine, interogări în motoare de căutare și un indicator către oglinzi Nitter. Sunt acceptate și linkuri către postări (…/status/123). Nu este un scraper. Nu folosește stocarea browserului și nici scripturi terțe. La „Scan”, numele profilului este trimis către archive.org (până la două căutări), iar o copie găsită este afișată într-un cadru izolat (sandbox) de pe web.archive.org. Licență: MIT (vezi LICENSE).
+X fără cont este un set de instrumente într-un singur fișier, în 8 limbi, pentru a vedea profiluri publice X (Twitter) fără autentificare: linkuri directe, căutare în Wayback Machine, interogări în motoare de căutare. Sunt acceptate și linkuri către postări (…/status/123). Nu este un scraper. Nu folosește stocarea browserului și nici scripturi terțe. La „Scan”, numele profilului este trimis către archive.org (până la două căutări), iar o copie găsită este afișată într-un cadru izolat (sandbox) de pe web.archive.org. Licență: MIT (vezi LICENSE).
 
 ## archive.today: ce s-a putut și ce nu s-a putut verifica (2.2.0)
 
 La 2026-10-27 am căutat pe web și am citit articolul Wikipedia „Archive.today” și pagina wiki Archive Team (nu am putut deschide archive.* din mediul de dezvoltare). Acolo se spune: serviciul are operator anonim, nu are API de trimitere și arată frecvent CAPTCHA; Wikipedia în engleză a interzis în 2026 legăturile către el, invocând un atac DDoS prin pagina CAPTCHA și dovezi de modificare a conținutului arhivat. Wiki-ul Archive Team documentează `https://archive.today/timegate/<url originală>` pentru ultima copie. Forma `https://archive.ph/newest/<url>` folosită de aplicație nu apare în **nicio** sursă citită, deci rămâne **neconfirmată**; nu am schimbat-o pentru că nici timegate nu s-a putut testa. Aplicația arată acum o notă scurtă lângă link (8 limbi; fr/it/es/pt/de/hu sunt traduceri automate) care atribuie aceste fapte Wikipediei și spune că aplicația nu le-a verificat. Linkul rămâne doar un link pe care îl deschizi tu.
+
+## Rezumat per platformă, fragilitate și arhivă locală (2.4.0)
+
+- **Eliminat:** canalul Nitter (serviciul s-a oprit în septembrie 2026, ROADMAP 1.9). Aplicația arată acum trei canale și nu mai menționează Nitter în interfață sau în fișa de probă.
+- **Rezumat vizibil „Ce vede platforma / ce rămâne local”** deasupra canalelor: ce vede X dacă apeși un link, ce primesc archive.org și motoarele de căutare și ce se produce doar în browserul tău.
+- **Marcaj „fragil” cu data verificării:** rezumatul arată data ultimei verificări (2026-11-29). Ce s-a verificat: o interogare de test către API-ul de disponibilitate Wayback a răspuns cu un instantaneu pentru un profil public. Accesul direct la x.com și indexul de căutare **nu** sunt verificate de aplicație (iar x.com nu a putut fi deschis din mediul de dezvoltare), deci pentru ele nu se afirmă nicio dată.
+- **Arhivă locală:** fișa de probă (data UTC și amprentele SHA-256) se poate descărca acum și ca plic `.fff.json` (forma de transport „compat”, `text/plain`; vezi `docs/FFF-ENVELOPE.md` din hub). Plicul conține textul fișei, data creării și `source.id = sha256:<amprenta>`. Nicio cerere nouă de rețea. Textele noi în fr/it/es/pt/de/hu sunt traduceri asistate de AI.

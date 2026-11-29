@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · **Magyar**
 
-**Verzió:** 2.3.3 · **Utolsó frissítés:** 2026-11-22
+**Verzió:** 2.4.0 · **Utolsó frissítés:** 2026-11-29
 
 A felület nyelvei: **Română, English, Français, Italiano, Español, Português (PT), Deutsch, Magyar**
 
@@ -14,7 +14,7 @@ Eszközkészlet az X (korábban Twitter) nyilvános profiljainak fiók nélküli
 
 ## Mi ez
 
-Megadsz egy profilnevet vagy egy hivatkozást; az alkalmazás négy hozzáférési „csatornát” állít elő, mindegyik fiók nélkül és garancia nélkül: közvetlen hivatkozás, Wayback Machine-archívum, keresési index (Google/Bing) és átirányítás Nitter-példányokra. Nem scraper: nem olvassa az X tartalmát (a böngésző ezt a CORS-on keresztül megakadályozza), csupán hivatkozásokat épít, és ellenőrzi, hogy elérhető-e pillanatkép az archive.org-on.
+Megadsz egy profilnevet vagy egy hivatkozást; az alkalmazás három hozzáférési „csatornát” állít elő, mindegyik fiók nélkül és garancia nélkül: közvetlen hivatkozás, Wayback Machine-archívum és keresési index (Google/Bing). Nem scraper: nem olvassa az X tartalmát (a böngésző ezt a CORS-on keresztül megakadályozza), csupán hivatkozásokat épít, és ellenőrzi, hogy elérhető-e pillanatkép az archive.org-on.
 
 ## Funkciók
 
@@ -26,7 +26,6 @@ Megadsz egy profilnevet vagy egy hivatkozást; az alkalmazás négy hozzáféré
 - 1. csatorna — közvetlen hivatkozások az x.com és a twitter.com oldalra.
 - 2. csatorna — lekérdezi az `archive.org/wayback/available` API-t (x.com, majd twitter.com), és ha talál pillanatképet, elkülönített (sandbox) keretben megjeleníti, és hivatkozást ad a Wayback Machine-hez; ellenkező esetben az „Új pillanatkép kérése” lehetőséget kínálja. A lekérdezés időkorlátja 8 másodperc, egy új vizsgálat pedig megszakítja az előzőt.
 - 3. csatorna — Google- és Bing-keresések a `site:x.com OR site:twitter.com "név"` kifejezésre (csak kattintásra nyílnak meg).
-- 4. csatorna — hivatkozás a Nitter-példányok listájára (GitHub) és a címminta.
 
 ## Használati útmutató
 
@@ -40,15 +39,15 @@ Megadsz egy profilnevet vagy egy hivatkozást; az alkalmazás négy hozzáféré
 - Helyi tárolás: nem használ `localStorage`-t, `sessionStorage`-t, IndexedDB-t vagy sütiket.
 - Nincs telemetria, nincsenek fiókok, nincsenek külső szkriptek vagy betűtípusok. Az oldal CSP-je csak az archive.org felé engedélyez kapcsolatot.
 - A „Vizsgálat” során **a profil neve elküldésre kerül az archive.org-nak**: legfeljebb 2 lekérdezés (egy az x.com-ra, egy a twitter.com-ra, a második csak akkor, ha az első nem talál semmit). Ha van pillanatkép, a keret betölt egy oldalt a web.archive.org-ról (még egy kapcsolatfelvétel az archive.org-gal; az IP-címed látható számukra). Hivatkozó (referrer) nem kerül elküldésre.
-- Az x.com, twitter.com, google.com, bing.com, github.com (Nitter) és web.archive.org (mentés) felé mutató hivatkozások csak akkor nyílnak meg, ha rájuk kattintasz.
+- Az x.com, twitter.com, google.com, bing.com és web.archive.org (mentés) felé mutató hivatkozások csak akkor nyílnak meg, ha rájuk kattintasz.
 - Nem kér böngészőengedélyeket.
 
 ## Korlátok és figyelmeztetések
 
-- Egyetlen út sem garantált: az X bármikor kérhet hitelesítést, az archívumok hiányozhatnak vagy elavultak lehetnek, a Nitter-példányok instabilak.
-- A felület állításai az X/Nitter 2026-os állapotáról (például „az X majdnem minden más utat lezárt”) a szerző megfigyelései. A Nitter/XCancel állapotát 2026. 10. 11-én ellenőriztük (lásd Előzmények); bármikor megváltozhat.
+- Egyetlen út sem garantált: az X bármikor kérhet hitelesítést, az archívumok hiányozhatnak vagy elavultak lehetnek.
+- A felület állításai az X 2026-os állapotáról (például „az X majdnem minden más utat lezárt”) a szerző megfigyelései.
 - Az archívum harmadik felek tartalmát is tartalmazhatja; a keret elkülönített, de kezeld úgy, mint bármely külső oldalt.
-- Az alkalmazás nem áll kapcsolatban az X Corp.-pal, az Internet Archive-val, a Google-lel, a Microsofttal vagy a Nitter projekttel.
+- Az alkalmazás nem áll kapcsolatban az X Corp.-pal, az Internet Archive-val, a Google-lel, a Microsofttal.
 
 ## Helyi futtatás / offline
 
@@ -79,7 +78,7 @@ Töltsd le az `index.html` fájlt, és nyisd meg egy böngészőben. A hivatkoz�
 - 1.0.0 — 2026-10-12: a verzió és az utolsó frissítés dátuma megjelenik az alkalmazásban
 
 ### 2026. október 11. (harmadik bejegyzés)
-- Javítva a vízszintes túlcsordulás 360 px-nél (hosszú bejegyzéshivatkozással reprodukálva: scrollWidth 483 → 360); a hivatkozások és a Nitter-minta mostantól több sorba tördelődnek.
+- Javítva a vízszintes túlcsordulás 360 px-nél (hosszú bejegyzéshivatkozással reprodukálva: scrollWidth 483 → 360); a hivatkozások mostantól több sorba tördelődnek.
 - A bejegyzés dátumát az azonosítóból számítja ki, mind a 7 nyelven.
 
 ### 2026. október 11. (második bejegyzés)
@@ -89,10 +88,8 @@ Töltsd le az `index.html` fájlt, és nyisd meg egy böngészőben. A hivatkoz�
 - Frissített képernyőkép (a súgósor).
 
 ### 2026. október 11.
-- A „Nitter-tükrök” kártya (mind a 7 nyelven) mostantól a 2026. 10. 11-i helyzetet mutatja: az X abbahagyásra felszólító értesítése 2026 augusztusában, a Nitter projekt által bejelentett folytatás, az XCancel ismét online, a hivatalos nitter.net továbbra sem működik.
 - Axe: 0 szabálysértés, nincs vízszintes túlcsordulás 360 px-nél.
 
-2026. 10. 11-én ellenőrzött források: privacyguides.org (2026. szept. 7., „Alternate X.com frontend Nitter announces it will continue despite the cease and desist”), cybernews.com, alternativeto.net (2026. szept.).
 
 ## Licenc
 
@@ -104,4 +101,11 @@ Alexio — Alexandru-Ionuț Chiuță, kapcsolat: alexio@trom.tf
 
 ## Összefoglaló
 
-Az X fiók nélkül egy egyfájlos, 8 nyelvű eszközkészlet az X (Twitter) nyilvános profiljainak bejelentkezés nélküli megtekintéséhez: közvetlen hivatkozások, Wayback Machine-keresés, keresőmotoros lekérdezések és átirányítás Nitter-tükrökre. A bejegyzéshivatkozások (…/status/123) is támogatottak. Nem scraper. Nem használ böngészőtárolást és harmadik féltől származó szkripteket. A „Vizsgálat” során a profil neve elküldésre kerül az archive.org-nak (legfeljebb két lekérdezés), a talált pillanatkép pedig elkülönített keretben jelenik meg a web.archive.org-ról. Licenc: MIT (lásd LICENSE).
+Az X fiók nélkül egy egyfájlos, 8 nyelvű eszközkészlet az X (Twitter) nyilvános profiljainak bejelentkezés nélküli megtekintéséhez: közvetlen hivatkozások, Wayback Machine-keresés, keresőmotoros lekérdezések. A bejegyzéshivatkozások (…/status/123) is támogatottak. Nem scraper. Nem használ böngészőtárolást és harmadik féltől származó szkripteket. A „Vizsgálat” során a profil neve elküldésre kerül az archive.org-nak (legfeljebb két lekérdezés), a talált pillanatkép pedig elkülönített keretben jelenik meg a web.archive.org-ról. Licenc: MIT (lásd LICENSE).
+
+## Platformonkénti összefoglaló, törékenység és helyi archívum (2.4.0)
+
+- **Eltávolítva:** a Nitter-csatorna (a szolgáltatás 2026 szeptemberében leállt, ROADMAP 1.9). Az alkalmazás három csatornát mutat.
+- **Látható összefoglaló „Mit lát a platform / mi marad helyben”** a csatornák felett.
+- **„Törékeny” jelölés ellenőrzési dátummal:** 2026-11-29; csak a Wayback elérhetőségi API-t próbáltuk ki (pillanatfelvétellel válaszolt). Az x.com közvetlen elérését és a keresési indexet az alkalmazás nem ellenőrzi; rájuk nem állítunk dátumot.
+- **Helyi archívum:** a bizonyítéklap (UTC-dátum és SHA-256 ujjlenyomatok) letölthető `.fff.json` borítékként is („compat” szállítási forma, `text/plain`). Nincs új hálózati kérés. Az új szövegek MI-támogatott fordítások.
