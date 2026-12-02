@@ -107,7 +107,7 @@ Surse verificate la 11.10.2026: privacyguides.org (7 sept. 2026, „Alternate X.
 
 ## Licență
 
-MIT — vezi fișierul [LICENSE](LICENSE).
+Apache-2.0 — vezi fișierul [LICENSE](LICENSE).
 
 ## Autor
 
@@ -115,7 +115,7 @@ Alexio — Alexandru-Ionuț Chiuță, contact: alexio@trom.tf
 
 ## Rezumat
 
-X fără cont este un set de instrumente într-un singur fișier, în 8 limbi, pentru a vedea profiluri publice X (Twitter) fără autentificare: linkuri directe, căutare în Wayback Machine, interogări în motoare de căutare și un indicator către oglinzi Nitter. Sunt acceptate și linkuri către postări (…/status/123). Nu este un scraper. Nu folosește stocarea browserului și nici scripturi terțe. La „Scan”, numele profilului este trimis către archive.org (până la două căutări), iar o copie găsită este afișată într-un cadru izolat (sandbox) de pe web.archive.org. Licență: MIT (vezi LICENSE).
+X fără cont este un set de instrumente într-un singur fișier, în 8 limbi, pentru a vedea profiluri publice X (Twitter) fără autentificare: linkuri directe, căutare în Wayback Machine, interogări în motoare de căutare și un indicator către oglinzi Nitter. Sunt acceptate și linkuri către postări (…/status/123). Nu este un scraper. Nu folosește stocarea browserului și nici scripturi terțe. La „Scan”, numele profilului este trimis către archive.org (până la două căutări), iar o copie găsită este afișată într-un cadru izolat (sandbox) de pe web.archive.org. Licență: Apache-2.0 (vezi LICENSE).
 
 ## archive.today: ce s-a putut și ce nu s-a putut verifica (2.2.0)
 

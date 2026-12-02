@@ -107,7 +107,7 @@ Sources checked on 11.10.2026: privacyguides.org (7 Sept. 2026, "Alternate X.com
 
 ## License
 
-MIT — see the [LICENSE](LICENSE) file.
+Apache-2.0 — see the [LICENSE](LICENSE) file.
 
 ## Author
 
@@ -115,7 +115,7 @@ Alexio — Alexandru-Ionuț Chiuță, contact: alexio@trom.tf
 
 ## Summary
 
-X without an account is a single-file, 8-language toolkit for looking at public X (Twitter) profiles without logging in: direct links, a Wayback Machine lookup, search-engine queries and a pointer to Nitter mirrors. Post links (…/status/123) are supported too. It is not a scraper. It uses no browser storage and no third-party scripts. On “Scan”, the profile name is sent to archive.org (up to two lookups) and a found snapshot is shown in a sandboxed frame from web.archive.org. License: MIT (see LICENSE).
+X without an account is a single-file, 8-language toolkit for looking at public X (Twitter) profiles without logging in: direct links, a Wayback Machine lookup, search-engine queries and a pointer to Nitter mirrors. Post links (…/status/123) are supported too. It is not a scraper. It uses no browser storage and no third-party scripts. On “Scan”, the profile name is sent to archive.org (up to two lookups) and a found snapshot is shown in a sandboxed frame from web.archive.org. License: Apache-2.0 (see LICENSE).
 
 ## archive.today: what could and could not be checked (2.2.0)
 

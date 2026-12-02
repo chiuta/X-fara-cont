@@ -96,7 +96,7 @@ Am 11.10.2026 geprüfte Quellen: privacyguides.org (7. Sept. 2026, „Alternate 
 
 ## Lizenz
 
-MIT — siehe die Datei [LICENSE](LICENSE).
+Apache-2.0 — siehe die Datei [LICENSE](LICENSE).
 
 ## Autor
 
@@ -104,4 +104,4 @@ Alexio — Alexandru-Ionuț Chiuță, Kontakt: alexio@trom.tf
 
 ## Zusammenfassung
 
-X ohne Konto ist ein Werkzeugsatz in einer einzigen Datei und in 8 Sprachen, um öffentliche X-(Twitter-)Profile ohne Anmeldung anzusehen: direkte Links, eine Abfrage der Wayback Machine, Suchmaschinenabfragen und ein Verweis auf Nitter-Spiegel. Beitrags-Links (…/status/123) werden ebenfalls unterstützt. Es ist kein Scraper. Es verwendet keinen Browserspeicher und keine Skripte von Drittanbietern. Beim „Scannen“ wird der Profilname an archive.org gesendet (bis zu zwei Abfragen), und ein gefundener Snapshot wird in einem isolierten Frame von web.archive.org angezeigt. Lizenz: MIT (siehe LICENSE).
+X ohne Konto ist ein Werkzeugsatz in einer einzigen Datei und in 8 Sprachen, um öffentliche X-(Twitter-)Profile ohne Anmeldung anzusehen: direkte Links, eine Abfrage der Wayback Machine, Suchmaschinenabfragen und ein Verweis auf Nitter-Spiegel. Beitrags-Links (…/status/123) werden ebenfalls unterstützt. Es ist kein Scraper. Es verwendet keinen Browserspeicher und keine Skripte von Drittanbietern. Beim „Scannen“ wird der Profilname an archive.org gesendet (bis zu zwei Abfragen), und ein gefundener Snapshot wird in einem isolierten Frame von web.archive.org angezeigt. Lizenz: Apache-2.0 (siehe LICENSE).

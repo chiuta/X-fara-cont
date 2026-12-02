@@ -96,7 +96,7 @@ Fontes verificadas em 11.10.2026: privacyguides.org (7 set. 2026, «Alternate X.
 
 ## Licença
 
-MIT — veja o ficheiro [LICENSE](LICENSE).
+Apache-2.0 — veja o ficheiro [LICENSE](LICENSE).
 
 ## Autor
 
@@ -104,4 +104,4 @@ Alexio — Alexandru-Ionuț Chiuță, contacto: alexio@trom.tf
 
 ## Resumo
 
-X sem conta é um conjunto de ferramentas num único ficheiro e em 8 idiomas para ver perfis públicos do X (Twitter) sem iniciar sessão: ligações diretas, uma consulta à Wayback Machine, pesquisas em motores de busca e uma remissão para espelhos Nitter. As ligações de publicações (…/status/123) também são suportadas. Não é um scraper. Não utiliza armazenamento do navegador nem scripts de terceiros. Ao «Analisar», o nome do perfil é enviado para archive.org (até duas consultas) e um instantâneo encontrado é mostrado numa moldura isolada a partir de web.archive.org. Licença: MIT (veja LICENSE).
+X sem conta é um conjunto de ferramentas num único ficheiro e em 8 idiomas para ver perfis públicos do X (Twitter) sem iniciar sessão: ligações diretas, uma consulta à Wayback Machine, pesquisas em motores de busca e uma remissão para espelhos Nitter. As ligações de publicações (…/status/123) também são suportadas. Não é um scraper. Não utiliza armazenamento do navegador nem scripts de terceiros. Ao «Analisar», o nome do perfil é enviado para archive.org (até duas consultas) e um instantâneo encontrado é mostrado numa moldura isolada a partir de web.archive.org. Licença: Apache-2.0 (veja LICENSE).

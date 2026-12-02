@@ -96,7 +96,7 @@ Sources vérifiées le 11.10.2026 : privacyguides.org (7 sept. 2026, « Alternat
 
 ## Licence
 
-MIT — voir le fichier [LICENSE](LICENSE).
+Apache-2.0 — voir le fichier [LICENSE](LICENSE).
 
 ## Auteur
 
@@ -104,4 +104,4 @@ Alexio — Alexandru-Ionuț Chiuță, contact : alexio@trom.tf
 
 ## Résumé
 
-X sans compte est un ensemble d'outils en un seul fichier et en 8 langues pour consulter les profils publics de X (Twitter) sans se connecter : liens directs, recherche dans la Wayback Machine, requêtes de moteurs de recherche et renvoi vers des miroirs Nitter. Les liens de publication (…/status/123) sont également pris en charge. Ce n'est pas un scraper. Il n'utilise aucun stockage du navigateur ni script tiers. Lors d'un « Scanner », le nom du profil est envoyé à archive.org (jusqu'à deux requêtes) et un instantané trouvé est affiché dans un cadre isolé depuis web.archive.org. Licence : MIT (voir LICENSE).
+X sans compte est un ensemble d'outils en un seul fichier et en 8 langues pour consulter les profils publics de X (Twitter) sans se connecter : liens directs, recherche dans la Wayback Machine, requêtes de moteurs de recherche et renvoi vers des miroirs Nitter. Les liens de publication (…/status/123) sont également pris en charge. Ce n'est pas un scraper. Il n'utilise aucun stockage du navigateur ni script tiers. Lors d'un « Scanner », le nom du profil est envoyé à archive.org (jusqu'à deux requêtes) et un instantané trouvé est affiché dans un cadre isolé depuis web.archive.org. Licence : Apache-2.0 (voir LICENSE).

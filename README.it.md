@@ -96,7 +96,7 @@ Fonti verificate l'11.10.2026: privacyguides.org (7 sett. 2026, «Alternate X.co
 
 ## Licenza
 
-MIT — vedi il file [LICENSE](LICENSE).
+Apache-2.0 — vedi il file [LICENSE](LICENSE).
 
 ## Autore
 
@@ -104,4 +104,4 @@ Alexio — Alexandru-Ionuț Chiuță, contatto: alexio@trom.tf
 
 ## Riepilogo
 
-X senza account è un set di strumenti in un unico file e in 8 lingue per guardare i profili pubblici di X (Twitter) senza accedere: link diretti, una ricerca nella Wayback Machine, query sui motori di ricerca e un rimando ai mirror Nitter. Sono supportati anche i link ai post (…/status/123). Non è uno scraper. Non usa archiviazione del browser né script di terze parti. Con «Scansiona», il nome del profilo viene inviato ad archive.org (fino a due ricerche) e uno snapshot trovato viene mostrato in un frame isolato da web.archive.org. Licenza: MIT (vedi LICENSE).
+X senza account è un set di strumenti in un unico file e in 8 lingue per guardare i profili pubblici di X (Twitter) senza accedere: link diretti, una ricerca nella Wayback Machine, query sui motori di ricerca e un rimando ai mirror Nitter. Sono supportati anche i link ai post (…/status/123). Non è uno scraper. Non usa archiviazione del browser né script di terze parti. Con «Scansiona», il nome del profilo viene inviato ad archive.org (fino a due ricerche) e uno snapshot trovato viene mostrato in un frame isolato da web.archive.org. Licenza: Apache-2.0 (vedi LICENSE).

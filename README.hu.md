@@ -96,7 +96,7 @@ Töltsd le az `index.html` fájlt, és nyisd meg egy böngészőben. A hivatkoz�
 
 ## Licenc
 
-MIT — lásd a [LICENSE](LICENSE) fájlt.
+Apache-2.0 — lásd a [LICENSE](LICENSE) fájlt.
 
 ## Szerző
 
@@ -104,4 +104,4 @@ Alexio — Alexandru-Ionuț Chiuță, kapcsolat: alexio@trom.tf
 
 ## Összefoglaló
 
-Az X fiók nélkül egy egyfájlos, 8 nyelvű eszközkészlet az X (Twitter) nyilvános profiljainak bejelentkezés nélküli megtekintéséhez: közvetlen hivatkozások, Wayback Machine-keresés, keresőmotoros lekérdezések és átirányítás Nitter-tükrökre. A bejegyzéshivatkozások (…/status/123) is támogatottak. Nem scraper. Nem használ böngészőtárolást és harmadik féltől származó szkripteket. A „Vizsgálat” során a profil neve elküldésre kerül az archive.org-nak (legfeljebb két lekérdezés), a talált pillanatkép pedig elkülönített keretben jelenik meg a web.archive.org-ról. Licenc: MIT (lásd LICENSE).
+Az X fiók nélkül egy egyfájlos, 8 nyelvű eszközkészlet az X (Twitter) nyilvános profiljainak bejelentkezés nélküli megtekintéséhez: közvetlen hivatkozások, Wayback Machine-keresés, keresőmotoros lekérdezések és átirányítás Nitter-tükrökre. A bejegyzéshivatkozások (…/status/123) is támogatottak. Nem scraper. Nem használ böngészőtárolást és harmadik féltől származó szkripteket. A „Vizsgálat” során a profil neve elküldésre kerül az archive.org-nak (legfeljebb két lekérdezés), a talált pillanatkép pedig elkülönített keretben jelenik meg a web.archive.org-ról. Licenc: Apache-2.0 (lásd LICENSE).
