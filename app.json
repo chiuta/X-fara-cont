@@ -37,8 +37,8 @@
   "storageKeys": [
     "x-fara-cont.history"
   ],
-  "sizeBytes": 692232,
-  "sha256": "7f18c4a160b43f6de6d42098cbb5afe4bc87281ba98b2a3e1c44778fc807414f",
+  "sizeBytes": 693553,
+  "sha256": "61871cf1c1555ecdbf7652e3a56c0bd6456beeb894c80e189cfca00f22d716f4",
   "csp": {
     "present": true,
     "directives": {
