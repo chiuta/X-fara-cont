@@ -37,13 +37,13 @@
   "storageKeys": [
     "x-fara-cont.history"
   ],
-  "sizeBytes": 689794,
-  "sha256": "3b6535691d722d5e5b2f21da0b04453f5eecc2f6009b2026888506a21a90f6c0",
+  "sizeBytes": 692232,
+  "sha256": "7f18c4a160b43f6de6d42098cbb5afe4bc87281ba98b2a3e1c44778fc807414f",
   "csp": {
     "present": true,
     "directives": {
       "default-src": "'none'",
-      "script-src": "sha256×6",
+      "script-src": "sha256×7",
       "style-src": "'unsafe-inline'",
       "connect-src": "https://archive.org https://web.archive.org",
       "frame-src": "https://web.archive.org https://*.archive.org",
