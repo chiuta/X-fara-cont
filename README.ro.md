@@ -2,7 +2,7 @@
 
 [English](README.md) · **Română** · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
 
-**Versiune:** 2.3.4 · **Ultima actualizare:** 2026-11-30
+**Versiune:** 2.4.0 · **Ultima actualizare:** 2026-12-26
 
 **Stare:** experimental (depinde de servicii terțe care se schimbă des). **Offline:** nu — verificarea Wayback cheamă archive.org când apeși „Scanează”; linkurile directe, de căutare și de oglinzi se generează doar local și le deschizi tu.
 
